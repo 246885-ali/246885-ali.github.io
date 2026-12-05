@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Robot Axis-Angle Rotation | Ali Zakaria</title>
+
+  <link rel="stylesheet"
+        href="../../assets/css/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <h1>Robot Pick-and-Place – Axis-Angle Rotation</h1>
+
+  <p class="subtitle">
+    Axis-Angle | Rotationsmatrizen |
+    Homogene Transformationen
+  </p>
+
+  <p>MATLAB | Ali Zakaria</p>
+</header>
+
+<nav class="site-nav">
+  <a href="../../index.html">Startseite</a>
+  <a href="../index.html">MATLAB &amp; Simulink</a>
+  <a href="#beschreibung">Beschreibung</a>
+  <a href="#mathematik">Mathematik</a>
+  <a href="#validierung">Validierung</a>
+  <a href="#dateien">Projektdateien</a>
+</nav>
+
+<main class="container">
+
+  <section id="beschreibung">
+
+    <h2>1. Projektbeschreibung</h2>
+
+    <p>
+      In diesem MATLAB-Projekt wird die
+      Orientierung eines Objekts durch
+      eine Achse und einen Rotationswinkel
+      (Axis-Angle) beschrieben.
+    </p>
+
+    <p>
+      Im Rahmen eines robotischen
+      Pick-and-Place-Szenarios wird
+      die homogene Transformation
+      zwischen den Koordinatensystemen
+      A und B berechnet.
+    </p>
+
+    <h2>2. Projektziele</h2>
+
+    <div class="project">
+      <ul>
+        <li>Umrechnung der Axis-Angle-Darstellung in eine Rotationsmatrix</li>
+        <li>Berechnung der homogenen Transformation T_A_B</li>
+        <li>Zusätzliche Rotation um 90 Grad um die Z-Achse des Systems B</li>
+        <li>Berechnung der neuen Transformation T_A_B_star</li>
+        <li>Überprüfung der Ergebnisse mit MATLAB Grader</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section id="mathematik">
+
+    <h2>3. Mathematische Grundlagen</h2>
+
+    <div class="project">
+
+      <h3>Axis-Angle-Rotation</h3>
+
+      <p>
+        Die Orientierung wird über einen
+        Rotationswinkel und eine
+        Rotationsachse dargestellt.
+      </p>
+
+      <p>
+        Aus der Axis-Angle-Darstellung
+        wird eine Rotationsmatrix
+        berechnet.
+      </p>
+
+      <h3>Homogene Transformation</h3>
+
+      <p>
+        Die relative Rotation und Translation
+        werden in einer 4x4-Matrix
+        zusammengefasst:
+      </p>
+
+      <pre style="overflow-x:auto;">T_A_B = [R_A_B, r_A_B;
+         0, 0, 0, 1];</pre>
+
+      <h3>Zusätzliche Rotation</h3>
+
+      <p>
+        Das Objekt wird zusätzlich um
+        90 Grad um die Z-Achse des
+        Koordinatensystems B gedreht.
+      </p>
+
+      <pre style="overflow-x:auto;">Rz90 = [0 -1 0;
+         1  0 0;
+         0  0 1];
+
+R_A_B_star = R_A_B * Rz90;
+
+T_A_B_star = [R_A_B_star, r_A_B;
+              0, 0, 0, 1];</pre>
+
+    </div>
+
+  </section>
+
+  <section id="validierung">
+
+    <h2>4. Mathematische Validierung</h2>
+
+    <div class="project">
+
+      <h3>MATLAB Grader – Alle Tests bestanden</h3>
+
+      <p>
+        Die Lösung wurde in der
+        Robotics-I-Computerübung CE 1c
+        an der Leibniz Universität Hannover
+        mit MATLAB Grader überprüft.
+      </p>
+
+      <ul>
+        <li>Transformation matrix T_A_B – bestanden</li>
+        <li>Transformation matrix T_A_B_star – bestanden</li>
+      </ul>
+
+      <p>
+        Ergebnis: Beide automatisierten
+        Tests wurden erfolgreich bestanden.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section id="visualisierung">
+
+    <h2>5. Projektdokumentation</h2>
+
+    <div class="project">
+
+      <p>
+        Die Projektdokumentation wird
+        durch Abbildungen des
+        Pick-and-Place-Szenarios,
+        des MATLAB-Codes und der
+        erfolgreichen Testergebnisse ergänzt.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section id="dateien">
+
+    <h2>6. Projektdateien</h2>
+
+    <div class="project">
+
+      <h3>MATLAB Source Code</h3>
+
+      <p>
+        Das MATLAB-Skript enthält
+        die Berechnung der
+        Rotationsmatrizen und
+        homogenen Transformationen.
+      </p>
+
+      <p>
+        Der MATLAB-Quellcode wird
+        nach der Erstellung
+        hier bereitgestellt.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <h2>Weitere MATLAB-Projekte</h2>
+
+    <a href="../index.html" class="btn">
+      Zurück zu MATLAB &amp; Simulink
+    </a>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>© Ali Zakaria | Engineering Portfolio</p>
+</footer>
+
+</body>
+</html>
