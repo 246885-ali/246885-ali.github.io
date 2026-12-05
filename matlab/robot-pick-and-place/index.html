@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MATLAB-Projekt: Berechnung und Visualisierung von Koordinatentransformationen für einen Robot-Pick-and-Place-Anwendungsfall.">
+  <title>Projekt 02 – Robot Pick-and-Place | Engineering Portfolio</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#1a2740; --panel2:#142138; --border:#344662; --accent:#45b8f5; --text:#edf4ff; --muted:#b4c3d8; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 Arial,Helvetica,sans-serif; }
+    a { color:var(--accent); }
+    .container { max-width:1100px; margin:auto; padding:36px 22px 65px; }
+    .back { display:inline-block; text-decoration:none; margin-bottom:22px; color:var(--muted); }
+    h1 { font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.2; margin:.1em 0 .45em; }
+    h2 { color:var(--accent); font-size:1.45rem; margin:34px 0 15px; }
+    h3 { margin:0 0 9px; font-size:1.08rem; }
+    p { margin:12px 0; }
+    .intro { color:var(--muted); max-width:800px; }
+    .tagline { color:var(--accent); font-weight:700; letter-spacing:.03em; margin:4px 0 12px; }
+    .card { border:1px solid var(--border); background:var(--panel); border-radius:14px; padding:24px; margin:18px 0 24px; }
+    .figure { background:#e9f1fb; border-radius:10px; min-height:300px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .figure img { width:100%; height:auto; display:block; }
+    .figure-fallback { display:none; color:#1e4263; padding:50px 20px; text-align:center; }
+    .figure-fallback strong { display:block; font-size:1.2rem; }
+    .caption { color:var(--muted); font-size:.91rem; margin:12px 0 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:15px; }
+    .mini { background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:19px; }
+    code { font-family:Consolas,"Liberation Mono",monospace; }
+    pre { white-space:pre; overflow-x:auto; background:#0b182c; border:1px solid var(--border); border-radius:10px; padding:18px; font-size:.94rem; }
+    .btn { display:inline-block; background:#0687c4; color:white; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:600; }
+    .btn:hover { background:#109ddd; }
+    .btn.alt { background:transparent; color:var(--accent); border:1px solid var(--accent); margin-left:8px; }
+    .foot { color:var(--muted); font-size:.86rem; margin-top:42px; border-top:1px solid var(--border); padding-top:20px; }
+    ul { padding-left:23px; }
+    li { margin:4px 0; }
+    @media(max-width:600px) { .container{padding:22px 14px 46px} .card{padding:16px} .btn.alt{margin:10px 0 0} }
+  </style>
+</head>
+<body>
+<main class="container">
+  <a class="back" href="../index.html">← Zurück zu MATLAB &amp; Simulink</a>
+  <div class="tagline">MATLAB &amp; ROBOTIK · PROJEKT 02</div>
+  <h1>Robot Pick-and-Place – Coordinate Transformations</h1>
+  <p class="intro">Berechnung relativer Positionen und Orientierungen sowie dreidimensionale Visualisierung von Koordinatensystemen in einem robotischen Pick-and-Place-Szenario.</p>
+
+  <section class="card" aria-label="Systemübersicht">
+    <h2 style="margin-top:0">Systemübersicht</h2>
+    <div class="figure">
+      <img src="robot_pick_and_place.png" alt="MATLAB-3D-Darstellung von Start B, Ziel A und dem Basiskoordinatensystem CS0" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="figure-fallback"><strong>3D-Koordinatensysteme: Start B → Ziel A</strong>Bitte die aus MATLAB exportierte Datei <code>robot_pick_and_place.png</code> in diesen Ordner hochladen.</div>
+    </div>
+    <p class="caption">Eigene MATLAB-Visualisierung der Referenzkoordinatensysteme mit Achsen und Verbindung zwischen Start- und Zielposition. Der gestrichelte Verbindungsweg ist eine geometrische Darstellung, keine simulierte Roboterbewegung.</p>
+  </section>
+
+  <h2>1. Projektbeschreibung</h2>
+  <p>In diesem Projekt wird die räumliche Lage eines Objekts zwischen einer Startposition B und einer Zielposition A beschrieben. Aus vorgegebenen Positionen und Orientierungen werden Rotationsmatrizen und eine homogene Transformationsmatrix bestimmt. Anschließend werden die Koordinatensysteme in MATLAB dreidimensional dargestellt.</p>
+
+  <h2>2. Aufgaben und Methoden</h2>
+  <div class="grid">
+    <div class="mini"><h3>Orientierung</h3><p>Umrechnung eines Quaternions und von Cardan-Winkeln in Rotationsmatrizen.</p></div>
+    <div class="mini"><h3>Transformation</h3><p>Berechnung der relativen Orientierung und Translation zwischen Start- und Zielkoordinatensystem.</p></div>
+    <div class="mini"><h3>3D-Visualisierung</h3><p>Darstellung von CS0, Start B und Ziel A mit <code>quiver3</code> und <code>plot3</code>.</p></div>
+  </div>
+
+  <h2>3. Mathematische Grundlagen</h2>
+  <p>Die relative Transformation von B nach A ergibt sich durch Invertieren der Ausgangspose von B und anschließende Multiplikation mit der Zielpose von A:</p>
+  <pre><code>T_B_A = inv(T_0_B) * T_0_A
+R_B_A = R_0_B.' * R_0_A
+r_B_A = R_0_B.' * (r_A - r_B)</code></pre>
+  <p>Für Rotationsmatrizen gilt <strong>R<sup>−1</sup> = R<sup>T</sup></strong>. Die Translation wird ebenfalls in das Koordinatensystem B umgerechnet.</p>
+
+  <h2>4. MATLAB-Implementierung</h2>
+  <p>Die Berechnung und Darstellung erfolgt mit MATLAB. Für die Visualisierung werden die Achsen der lokalen Koordinatensysteme aus den Spalten der jeweiligen Rotationsmatrix abgeleitet.</p>
+  <pre><code>% Relative Orientierung und Position
+R_B_A = R_0_B.' * R_0_A;
+r_B_A = R_0_B.' * (r_A - r_B);
+T_B_A = [R_B_A, r_B_A; 0 0 0 1];
+
+% 3D-Darstellung der Koordinatensysteme:
+% quiver3(...), plot3(...), xlabel(...)</code></pre>
+
+  <h2>5. Ergebnisse und Einordnung</h2>
+  <p>Die Koordinatensysteme und die räumliche Beziehung zwischen Start- und Zielposition wurden mithilfe einer MATLAB-3D-Grafik dargestellt. Die zugrunde liegenden Transformationsberechnungen wurden im Rahmen einer Robotics-I-Übungsaufgabe geprüft. Die Abbildung stellt keine Kinematik- oder Bewegungsanimation eines kompletten Roboterarms dar.</p>
+
+  <h2>6. Projektdateien</h2>
+  <p>Quellcode und Abbildung sind direkt im Projektordner abgelegt.</p>
+  <a class="btn" href="robot_pick_and_place.m" download>MATLAB-Code herunterladen</a>
+  <a class="btn alt" href="robot_pick_and_place.png" target="_blank" rel="noopener">3D-Abbildung ansehen</a>
+
+  <p class="foot">Eigenes Lern- und Dokumentationsprojekt im Kontext des Masterstudiums Mechatronik &amp; Robotik. Verwendete Übungsdaten und Code nur im Rahmen der geltenden Kursregeln veröffentlichen.</p>
+</main>
+</body>
+</html>
