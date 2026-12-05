@@ -20,7 +20,8 @@
 
   <p class="subtitle">
     Axis-Angle | Rotationsmatrizen |
-    Homogene Transformationen
+    Homogene Transformationen |
+    3D-Visualisierung
   </p>
 
   <p>MATLAB | Ali Zakaria</p>
@@ -32,10 +33,36 @@
   <a href="#beschreibung">Beschreibung</a>
   <a href="#mathematik">Mathematik</a>
   <a href="#validierung">Validierung</a>
+  <a href="#visualisierung">3D-Visualisierung</a>
   <a href="#dateien">Projektdateien</a>
 </nav>
 
 <main class="container">
+
+  <!-- PROJECT OVERVIEW -->
+
+  <section class="project">
+
+    <h2>Systemübersicht</h2>
+
+    <a href="01-project-overview.png%20(2).png"
+       target="_blank">
+      <img
+        src="01-project-overview.png%20(2).png"
+        alt="Robot Pick-and-Place – Konzeptdarstellung"
+        style="width:100%; height:auto; border-radius:12px;">
+    </a>
+
+    <p class="subtitle">
+      KI-generierte Konzeptdarstellung eines
+      robotischen Pick-and-Place-Szenarios
+      mit den Koordinatensystemen A und B.
+    </p>
+
+  </section>
+
+
+  <!-- PROJECT DESCRIPTION -->
 
   <section id="beschreibung">
 
@@ -44,31 +71,41 @@
     <p>
       In diesem MATLAB-Projekt wird die
       Orientierung eines Objekts durch
-      eine Achse und einen Rotationswinkel
+      eine Rotationsachse und einen Winkel
       (Axis-Angle) beschrieben.
     </p>
 
     <p>
       Im Rahmen eines robotischen
-      Pick-and-Place-Szenarios wird
-      die homogene Transformation
-      zwischen den Koordinatensystemen
-      A und B berechnet.
+      Pick-and-Place-Szenarios wird die
+      homogene Transformation vom
+      Koordinatensystem B in das
+      Referenzsystem A berechnet.
+    </p>
+
+    <p>
+      Anschließend wird das Objekt
+      zusätzlich um 90 Grad um die
+      lokale Z-Achse des Systems B gedreht.
     </p>
 
     <h2>2. Projektziele</h2>
 
     <div class="project">
       <ul>
-        <li>Umrechnung der Axis-Angle-Darstellung in eine Rotationsmatrix</li>
-        <li>Berechnung der homogenen Transformation T_A_B</li>
-        <li>Zusätzliche Rotation um 90 Grad um die Z-Achse des Systems B</li>
-        <li>Berechnung der neuen Transformation T_A_B_star</li>
-        <li>Überprüfung der Ergebnisse mit MATLAB Grader</li>
+        <li>Umrechnung von Axis-Angle in eine Rotationsmatrix</li>
+        <li>Berechnung der Transformation T_A_B</li>
+        <li>Zusätzliche Rotation um 90 Grad um Z_B</li>
+        <li>Berechnung der Transformation T_A_B_star</li>
+        <li>Dreidimensionale Darstellung der Koordinatensysteme</li>
+        <li>Validierung mit MATLAB Grader</li>
       </ul>
     </div>
 
   </section>
+
+
+  <!-- MATHEMATICS -->
 
   <section id="mathematik">
 
@@ -79,34 +116,37 @@
       <h3>Axis-Angle-Rotation</h3>
 
       <p>
-        Die Orientierung wird über einen
-        Rotationswinkel und eine
-        Rotationsachse dargestellt.
+        Die Orientierung des
+        Koordinatensystems B wird durch
+        eine Rotationsachse und einen
+        Winkel beschrieben.
       </p>
 
       <p>
-        Aus der Axis-Angle-Darstellung
-        wird eine Rotationsmatrix
+        Mithilfe der Rodrigues-Formel
+        wird daraus eine Rotationsmatrix
         berechnet.
       </p>
+
+      <pre style="overflow-x:auto;">R = cos(theta)*eye(3) ...
+  + (1-cos(theta))*(u*u.') ...
+  + sin(theta)*S;</pre>
 
       <h3>Homogene Transformation</h3>
 
       <p>
-        Die relative Rotation und Translation
-        werden in einer 4x4-Matrix
-        zusammengefasst:
+        Rotation und Translation werden
+        in einer 4x4-Matrix zusammengefasst:
       </p>
 
-      <pre style="overflow-x:auto;">T_A_B = [R_A_B, r_A_B;
+      <pre style="overflow-x:auto;">T_A_B = [R_A_B, r_B;
          0, 0, 0, 1];</pre>
 
       <h3>Zusätzliche Rotation</h3>
 
       <p>
-        Das Objekt wird zusätzlich um
-        90 Grad um die Z-Achse des
-        Koordinatensystems B gedreht.
+        Das Objekt wird um 90 Grad
+        um seine lokale Z-Achse gedreht.
       </p>
 
       <pre style="overflow-x:auto;">Rz90 = [0 -1 0;
@@ -115,12 +155,15 @@
 
 R_A_B_star = R_A_B * Rz90;
 
-T_A_B_star = [R_A_B_star, r_A_B;
+T_A_B_star = [R_A_B_star, r_B;
               0, 0, 0, 1];</pre>
 
     </div>
 
   </section>
+
+
+  <!-- VALIDATION -->
 
   <section id="validierung">
 
@@ -131,7 +174,7 @@ T_A_B_star = [R_A_B_star, r_A_B;
       <h3>MATLAB Grader – Alle Tests bestanden</h3>
 
       <p>
-        Die Lösung wurde in der
+        Die Lösung wurde im Rahmen der
         Robotics-I-Computerübung CE 1c
         an der Leibniz Universität Hannover
         mit MATLAB Grader überprüft.
@@ -143,31 +186,79 @@ T_A_B_star = [R_A_B_star, r_A_B;
       </ul>
 
       <p>
-        Ergebnis: Beide automatisierten
-        Tests wurden erfolgreich bestanden.
+        Beide automatisierten Tests
+        wurden erfolgreich bestanden.
+      </p>
+
+      <a href="03-matlab-grader.webp.jpeg"
+         target="_blank">
+        <img
+          src="03-matlab-grader.webp.jpeg"
+          alt="MATLAB Grader – erfolgreiche Testergebnisse"
+          style="width:100%; height:auto; border-radius:10px;"
+          loading="lazy">
+      </a>
+
+      <p>
+        Dokumentation des MATLAB-Codes
+        und der erfolgreichen Tests.
       </p>
 
     </div>
 
   </section>
+
+
+  <!-- 3D VISUALIZATION -->
 
   <section id="visualisierung">
 
-    <h2>5. Projektdokumentation</h2>
+    <h2>5. 3D-Visualisierung</h2>
 
     <div class="project">
 
+      <h3>Koordinatensysteme A, B und B*</h3>
+
       <p>
-        Die Projektdokumentation wird
-        durch Abbildungen des
-        Pick-and-Place-Szenarios,
-        des MATLAB-Codes und der
-        erfolgreichen Testergebnisse ergänzt.
+        Die Koordinatensysteme werden
+        mit MATLAB dreidimensional dargestellt.
+      </p>
+
+      <p>
+        Die X-, Y- und Z-Achsen werden
+        in Rot, Grün und Blau dargestellt.
+      </p>
+
+      <a href="02-3d-visualization.png.webp"
+         target="_blank">
+        <img
+          src="02-3d-visualization.png.webp"
+          alt="3D-Visualisierung der Koordinatensysteme"
+          style="width:100%; height:auto; border-radius:10px;"
+          loading="lazy">
+      </a>
+
+      <p>
+        Visualisierung der Koordinatensysteme
+        A und B sowie der zusätzlichen
+        Rotation von B nach B*.
+        Die gestrichelten Achsen
+        kennzeichnen die gedrehte Orientierung.
+      </p>
+
+      <p>
+        Die Darstellung zeigt die
+        geometrischen Positionen und
+        Orientierungen, jedoch keine
+        vollständige Roboterbewegung.
       </p>
 
     </div>
 
   </section>
+
+
+  <!-- PROJECT FILES -->
 
   <section id="dateien">
 
@@ -179,20 +270,23 @@ T_A_B_star = [R_A_B_star, r_A_B;
 
       <p>
         Das MATLAB-Skript enthält
-        die Berechnung der
-        Rotationsmatrizen und
-        homogenen Transformationen.
+        die Axis-Angle-Umrechnung,
+        die homogenen Transformationen
+        und die 3D-Visualisierung.
       </p>
 
-      <p>
-        Der MATLAB-Quellcode wird
-        nach der Erstellung
-        hier bereitgestellt.
-      </p>
+      <a href="robot_axis_angle_rotation.m"
+         class="btn"
+         download>
+        MATLAB-Code herunterladen (.m)
+      </a>
 
     </div>
 
   </section>
+
+
+  <!-- BACK TO MATLAB -->
 
   <section>
 
